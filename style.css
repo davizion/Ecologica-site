@@ -1,0 +1,194 @@
+/*ecologica*/
+:root {
+  --bg: #ffffff;
+  --text: #1f2a22;
+  --muted: #4b5a50;
+  --green: #1f7a3d;
+  --on-green: #ffffff;
+  --green-light: #d9eede;
+  --green-dark: #145c2c;
+  --hover: #0a3d1c;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--green-light);
+  color: var(--text);
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+
+
+/*Cabeçalho*/
+header {
+  position: relative;
+  background: transparent;
+  color: var(--green-dark);
+  padding: 20px 16px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+header .logo-link {
+  position: absolute;
+  top: 15px;
+  left: 40px;
+  height: calc(100% - 50px);
+  max-height: 110px;
+  display: block;
+}
+header .logo { height: 100%; width: auto; display: block; }
+
+
+.nav {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+  font-family: "Arial Nova", Arial, Helvetica, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+}
+.nav a {
+  color: var(--green-dark);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--hover); }
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 900px) {
+  header {
+    padding-top: 120px;
+    padding-bottom: 28px;
+    min-height: 0;
+  }
+  header .logo-link { height: 96px; }
+  .nav { position: static; transform: none; }
+}
+
+/*Conteúdo*/
+main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px 48px;
+}
+/*mapa Mato Grosso*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("MatoGrosso.png") center / contain no-repeat;
+  mix-blend-mode: multiply; 
+  opacity: .45;
+  pointer-events: none;
+}
+section { width: 100%; max-width: 640px; text-align: center; }
+section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--green);
+}
+section p { margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--muted); }
+
+/*sobre*/
+.home { position: relative; }
+.box {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font: inherit;
+  font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+}
+.desc {
+  margin: 0;
+  padding: 18px 22px;
+  font-size: 1.7rem;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+}
+
+/*Páginas*/
+.cards { display: grid; gap: 14px; margin-top: 24px; text-align: left; }
+
+/*card*/
+section.wide { max-width: 1100px; }
+.cards-row {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .cards-row { grid-template-columns: repeat(3, 1fr); }
+}
+
+/*Cards*/
+.card {
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.card-toggle {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 16px 20px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--green);
+  text-align: left;
+  cursor: pointer;
+}
+.card-toggle:hover { background: #f1f8f3; }
+.card-toggle:focus-visible { outline: 3px solid #8fd0a3; outline-offset: -3px; }
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  padding: 0 20px;
+  transition: max-height .35s ease, padding .35s ease, visibility 0s linear .35s;
+}
+.card.open .card-body {
+  max-height: 400px;
+  visibility: visible;
+  padding: 4px 20px 18px;
+  transition-delay: 0s;
+}
+.card-body p { margin: 0; font-size: 1rem; }
+
+/*Card endereço*/
+.card-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.card-img { width: 150px; height: auto; border-radius: 10px; flex-shrink: 0; display: block; }
+.card-img-wide { width: 200px; }
+@media (max-width: 480px) { .card-img { width: 110px; } .card-img-wide { width: 130px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .card-body { transition: none; }
+}
